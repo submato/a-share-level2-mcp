@@ -6,16 +6,14 @@
 
 ## 安装与接入
 
-需要 Python 3.11+。在独立虚拟环境中从 GitHub 一次安装两个包：
+需要 Python 3.11+。在独立虚拟环境中从 PyPI 安装，命令会自动安装 SDK：
 
 ```sh
 python -m venv .venv
-.venv/bin/python -m pip install \
-  'dataflow-l2[paid] @ git+https://github.com/submato/a-share-level2-python.git' \
-  'dataflow-l2-mcp @ git+https://github.com/submato/a-share-level2-mcp.git'
+.venv/bin/python -m pip install dataflow-l2-mcp
 ```
 
-二者发布到 PyPI 后，安装命令可简化为 `.venv/bin/python -m pip install dataflow-l2-mcp`。依赖 `dataflow-l2[paid]`、`mcp` 和 `pydantic`；付费下载用 cryptography，预览不依赖 pandas。安装依赖不会自动开启收费。
+Windows 请将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。依赖 `dataflow-l2[paid]`、`mcp` 和 `pydantic`；付费下载用 cryptography，预览不依赖 pandas。安装依赖不会自动开启收费。
 
 在支持 stdio 的客户端中添加配置，替换命令为虚拟环境中可执行文件的**绝对路径**，无需填写密钥：
 
