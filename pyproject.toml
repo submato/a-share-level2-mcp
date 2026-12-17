@@ -1,0 +1,28 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "dataflow-l2-mcp"
+version = "0.1.0"
+description = "A 股历史 Level2 的 stdio MCP 服务：免费试读、有限预览和本地导出"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "dataflow-l2[paid]>=0.1.0,<0.2",
+    "mcp>=1.26,<2",
+    "pydantic>=2.10,<3",
+]
+keywords = ["MCP", "A-share", "level2", "tick"]
+
+[project.scripts]
+dataflow-l2-mcp = "dataflow_l2_mcp:main"
+
+[project.urls]
+Homepage = "https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=a-share-level2-mcp"
+Repository = "https://github.com/submato/a-share-level2-mcp"
+
+[tool.uv.build-backend]
+source-include = ["tests/*.py"]
